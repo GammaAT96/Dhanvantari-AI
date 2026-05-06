@@ -5,6 +5,8 @@
     "dev": "npm --prefix backend run dev",
     "start": "npm --prefix backend run start",
     "install:backend": "npm --prefix backend install"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
   }
 }
-
