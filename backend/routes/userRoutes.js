@@ -1,15 +1,14 @@
 const express = require("express");
-
 const router = express.Router();
 
-// import controller
+const validate = require("../middleware/validate");
+const userSchema = require("../validators/userValidator");
+
 const {
   getUsers,
   createUser,
 } = require("../controller/userController");
-
-// routes → controllers
-router.get("/", getUsers);
-router.post("/", createUser);
+router.get("/users", getUsers);
+router.post("/users", validate(userSchema), createUser);
 
 module.exports = router;

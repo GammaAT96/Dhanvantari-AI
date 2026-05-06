@@ -1,24 +1,32 @@
-const { getUsersService } = require("../services/userService");
+const {
+  getUsersService,
+  createUserService,
+} = require("../services/userService");
+
+const asyncHandler = require("../middleware/asyncHandler");
 
 // GET /api/users
-const getUsers = (req, res) => {
-  const users = getUsersService();
+const getUsers = asyncHandler(async (req, res) => {
+  const users = await getUsersService();
+
   res.json({
     success: true,
+    message: "Users fetched successfully",
     data: users,
   });
-};
+});
 
 // POST /api/users
-const createUser = (req, res) => {
+const createUser = asyncHandler(async (req, res) => {
   const userData = req.body;
+  const newUser = await createUserService(userData);
 
-  res.json({
+  res.status(201).json({
     success: true,
     message: "User created successfully",
-    data: userData,
+    data: newUser,
   });
-};
+});
 
 module.exports = {
   getUsers,

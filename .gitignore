@@ -1,3 +1,59 @@
 node_modules/
 .env
 frontend/node_modules/
+# local editor settings
+.vscode/
+
+# local dev database
+backend/dev.db
+*.db
+*.sqlite
+*.sqlite3
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# build output
+dist/
+build/
+out/
+
+# coverage
+coverage/
+
+# env files (all variants)
+.env.*
+!.env.example
+
+# prisma + databases (local)
+*.db
+*.sqlite
+*.sqlite3
+backend/dev.db
+
+# misc
+*.tmp
+*.swp
+# backend dependencies (if backend has its own node_modules)
+backend/node_modules/
+
+# prisma generated (if you generate these locally)
+backend/prisma/generated/
+backend/.prisma/
+# dotenv override files
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# TypeScript cache
+*.tsbuildinfo

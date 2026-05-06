@@ -17,5 +17,8 @@ app.use("/api/users", userRoutes);
 const patientRoutes = require("./routes/patientRoutes");
 
 app.use("/api/patients", patientRoutes);
+const errorHandler = require("./middleware/errorHandler");
+
+app.use(errorHandler);
 
 module.exports = app;

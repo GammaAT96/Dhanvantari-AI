@@ -1,17 +1,16 @@
-// services/userService.js
+const prisma = require("../prismaClient");
 
-const getUsersService = () => {
-    return ["User1", "User2"];
-  };
-  
-  const createUserService = (data) => {
-    return {
-      id: 1,
-      ...data
-    };
-  };
-  
-  module.exports = {
-    getUsersService,
-    createUserService
-  };
+const getUsersService = async () => {
+  return prisma.user.findMany();
+};
+
+const createUserService = async (data) => {
+  return prisma.user.create({
+    data,
+  });
+};
+
+module.exports = {
+  getUsersService,
+  createUserService,
+};
